@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Binary Conversion Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    h2 { margin-bottom: 20px; }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      background: #007bff;
+      color: #fff;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover { background: #0056b3; }
+    .output {
+      margin-top: 15px;
+      padding: 12px;
+      background: #f1f1f1;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Binary Conversion Calculator</h2>
+    <select id="fromBase">
+      <option value="2">Binary (2)</option>
+      <option value="8">Octal (8)</option>
+      <option value="10" selected>Decimal (10)</option>
+      <option value="16">Hexadecimal (16)</option>
+    </select>
+
+    <select id="toBase">
+      <option value="2">Binary (2)</option>
+      <option value="8">Octal (8)</option>
+      <option value="10">Decimal (10)</option>
+      <option value="16">Hexadecimal (16)</option>
+    </select>
+
+    <input type="text" id="inputNumber" placeholder="Enter number" />
+    <button onclick="convertNumber()">Convert</button>
+    <div class="output" id="output">Result will appear here</div>
+  </div>
+
+  <script>
+    function convertNumber() {
+      let fromBase = parseInt(document.getElementById("fromBase").value);
+      let toBase = parseInt(document.getElementById("toBase").value);
+      let input = document.getElementById("inputNumber").value.trim();
+      
+      if (!input) {
+        document.getElementById("output").innerText = "Please enter a number.";
+        return;
+      }
+
+      try {
+        let decimalValue = parseInt(input, fromBase);
+        if (isNaN(decimalValue)) throw new Error("Invalid input");
+        let result = decimalValue.toString(toBase).toUpperCase();
+        document.getElementById("output").innerText = result;
+      } catch (err) {
+        document.getElementById("output").innerText = "Invalid input for base " + fromBase;
+      }
+    }
+  </script>
+</body>
+</html>
